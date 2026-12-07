@@ -448,8 +448,9 @@
         <!-- Area Gambar Utuh Tanpa Terpotong -->
         <div class="w-full bg-slate-950 flex items-center justify-center overflow-hidden">
             <img :src="activeEvent.image"
-                 :alt="activeEvent.title"
-                 class="w-full max-h-[58vh] object-contain">
+                :alt="activeEvent.title"
+                style="max-height: 55vh;"
+                class="w-auto max-w-full object-contain mx-auto">
         </div>
 
         <!-- Konten Detail Teks -->
