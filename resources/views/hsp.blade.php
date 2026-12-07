@@ -180,7 +180,8 @@
                     
                     <!-- Bagian Teks: 
                         - Di mobile: Selamanya tersembunyi (opacity-0).
-                        - Di desktop (sm:): Muncul otomatis saat kursor diarahkan (hover). -->
+                        - Di desktop (sm:): Muncul otomatis saat kursor diarahkan (hover).
+                    -->
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 sm:p-5">
                         <span class="text-[10px] text-amber-400 font-bold uppercase tracking-widest px-2 py-0.5 bg-amber-400/20 rounded w-max mb-1">{{ $pastevent->nama_kategori }}</span>
                         <h3 class="text-sm sm:text-base font-bold text-white leading-snug">{{ $pastevent->judul_event }}</h3>
