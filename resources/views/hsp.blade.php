@@ -427,33 +427,53 @@
     </section>
 
     <!-- POPUP MODAL -->
-    <div x-show="openModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/25 backdrop-blur-md" style="display: none;" x-transition.opacity>
-        <div @click.away="openModal = false" class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl relative" x-transition>
-            
-            <!-- Tombol Tutup -->
-            <button @click="openModal = false" class="absolute top-4 right-4 z-10 bg-black/60 text-white rounded-full p-2 hover:bg-amber-500 hover:text-slate-950 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-            
-            <!-- PERBAIKAN: Menggunakan aspect-square agar kotaknya kotak sempurna (1:1) mengikuti bentuk poster, tanpa ruang hitam di kiri-kanan -->
-            <div class="w-full aspect-square bg-black flex items-center justify-center overflow-hidden">
-                <img :src="activeEvent.image" alt="Detail Banner" class="w-full h-full object-cover object-center">
+    <!-- POPUP MODAL -->
+<div x-show="openModal"
+     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md"
+     style="display: none;"
+     x-transition.opacity>
+    
+    <div @click.away="openModal = false"
+         class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl relative"
+         x-transition>
+        
+        <!-- Tombol Tutup -->
+        <button @click="openModal = false"
+                class="absolute top-3 right-3 z-10 bg-black/70 text-white rounded-full p-2 hover:bg-amber-500 hover:text-slate-950 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        
+        <!-- Area Gambar Utuh Tanpa Terpotong -->
+        <div class="w-full bg-slate-950 flex items-center justify-center overflow-hidden">
+            <img :src="activeEvent.image"
+                 :alt="activeEvent.title"
+                 class="w-full max-h-[58vh] object-contain">
+        </div>
+
+        <!-- Konten Detail Teks -->
+        <div class="p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs text-amber-400 font-bold uppercase tracking-widest px-2.5 py-1 bg-amber-400/10 rounded border border-amber-400/20"
+                      x-text="activeEvent.category"></span>
+                <span class="text-xs text-slate-300 font-medium"
+                      x-text="activeEvent.date"></span>
             </div>
 
-            <!-- Konten Detail Teks -->
-            <div class="p-6 sm:p-8">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="text-xs text-amber-400 font-bold uppercase tracking-widest px-2.5 py-1 bg-amber-400/10 rounded border border-amber-400/20" x-text="activeEvent.category"></span>
-                    <span class="text-xs text-slate-300 font-medium" x-text="activeEvent.date"></span>
-                </div>
-                <h3 class="text-2xl font-bold text-white mb-2" x-text="activeEvent.title"></h3>
-                <div class="flex items-center justify-between pt-4 border-t border-slate-700 text-xs text-slate-300">
-                    <span>Location: <strong class="text-white" x-text="activeEvent.location"></strong></span>
-                    <button @click="openModal = false" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-5 py-2 rounded-lg transition">Close</button>
-                </div>
+            <h3 class="text-lg sm:text-xl font-bold text-white mb-3 leading-snug"
+                x-text="activeEvent.title"></h3>
+
+            <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-700 text-xs text-slate-300">
+                <span>Location: <strong class="text-white" x-text="activeEvent.location"></strong></span>
+                <button @click="openModal = false"
+                        class="shrink-0 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2 rounded-lg transition">
+                    Close
+                </button>
             </div>
         </div>
     </div>
+</div>
     <!-- SCRIPT HERO SLIDER -->
     <script>
         document.addEventListener("DOMContentLoaded", function() {
